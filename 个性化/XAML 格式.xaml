@@ -20,6 +20,32 @@
     </StackPanel>
 </local:MyCard>
 
+<local:MyCard Title="行内格式（Inlines）" Margin="0,0,0,15" CanSwap="True" IsSwapped="True">
+    <StackPanel Margin="25,40,23,15">
+        <TextBlock Margin="0,0,0,8" TextWrapping="Wrap"
+                    Text="要突出一句话中的几个字，可以将文字拆成多个 Run，分别设置样式。TextBlock 的 Inlines 属性按顺序存放这些行内元素。" />
+        <TextBlock Margin="0,0,0,8" TextWrapping="Wrap">
+            <TextBlock.Inlines>
+                <Run Text="更新整合包前，请先" /><Run Text="备份存档" FontWeight="Bold" Foreground="{DynamicResource ColorBrush3}" /><Run Text="。" />
+                <LineBreak />
+                <Run Text="更新完成后再启动游戏。" />
+            </TextBlock.Inlines>
+        </TextBlock>
+        <TextBlock Margin="0,0,0,4" TextWrapping="Wrap"
+                    Text="上例只为第二个 Run 设置了 FontWeight 和 Foreground，所以只有 “备份存档” 四个字加粗并变色。LineBreak 使下一句话另起一行。" />
+        <TextBlock Margin="0,0,0,8" TextWrapping="Wrap"
+                    Text="TextBlock、local:MyHint 和 local:MyButton 都可以省略 Inlines 标签，直接包含 Run。此时将文字写在各个 Run 的 Text 属性中，外层控件无需再设置 Text。" />
+        <local:MyHint Theme="Blue">
+            <Run Text="提示：" FontWeight="Bold" /><Run Text="请将备份保存在整合包文件夹之外。" />
+        </local:MyHint>
+        <TextBlock Margin="0,8,0,4" TextWrapping="Wrap"
+                    Text="相邻的 Run 标签之间如果有空格或换行，显示时可能会多出一个空格。要让文字紧密相连，请将标签写在一起。" />
+        <local:MyButton Margin="0,6,0,4" Height="35" HorizontalAlignment="Left" Padding="15,0"
+                    Text="复制两个示例的代码" EventType="复制文本"
+                    EventData='&lt;TextBlock TextWrapping="Wrap"&gt;&#xA;    &lt;TextBlock.Inlines&gt;&#xA;        &lt;Run Text="更新整合包前，请先" /&gt;&lt;Run Text="备份存档" FontWeight="Bold" Foreground="{DynamicResource ColorBrush3}" /&gt;&lt;Run Text="。" /&gt;&#xA;        &lt;LineBreak /&gt;&#xA;        &lt;Run Text="更新完成后再启动游戏。" /&gt;&#xA;    &lt;/TextBlock.Inlines&gt;&#xA;&lt;/TextBlock&gt;&#xA;&lt;local:MyHint Theme="Blue" Margin="0,8,0,0"&gt;&#xA;    &lt;Run Text="提示：" FontWeight="Bold" /&gt;&lt;Run Text="请将备份保存在整合包文件夹之外。" /&gt;&#xA;&lt;/local:MyHint&gt;' />
+    </StackPanel>
+</local:MyCard>
+
 <local:MyCard Title="卡片、提示条" Margin="0,0,0,15" CanSwap="True" IsSwapped="True">
     <StackPanel Margin="25,40,23,15">
         <local:MyHint Text="local:MyHint 代表提示条。" />
@@ -290,6 +316,7 @@
 
 TextBlock（纯文本）：
  - Text：设置显示的文本（如果要使用引号等特殊字符，自行百度 XAML 转义）
+ - Inlines：按顺序添加行内元素。用 Run 为部分文字设置样式，用 LineBreak 换行。
  - TextWrapping：开启自动换行
  - FontSize：设置字号
  - FontWeight：设置为 Bold 时，文字加粗
