@@ -89,33 +89,33 @@
     </StackPanel>
 </local:MyCard>
 
-<local:MyCard Title="进阶：高级自定义事件" Margin="0,0,0,15" CanSwap="True" IsSwapped="{variable:TutorialCardSwap:True}">
+<local:MyCard Title="进阶：高级自定义事件" Margin="0,0,0,15" CanSwap="True" IsSwapped="{variable:TutorialCardSwapV2:True}">
     <StackPanel Margin="25,40,23,10">
         <TextBlock Margin="0,0,0,10"
             Text="你可以让一个控件触发多个事件。下方的例子展示了连续触发多个事件搭配 {variable} 替换标记的效果。" />
         <local:MyButton Height="35" HorizontalAlignment="Left" Padding="20,0,20,0" Margin="0,0,0,10"
-            Text="隐藏下方的百度 Logo" Visibility="{variable:TutorialVisibility1:Visible}">
+            Text="隐藏下方的百度 Logo" Visibility="{variable:TutorialVisibility1V2:Visible}">
             <local:CustomEventService.Events>
                 <local:CustomEventCollection>
-                    <local:CustomEvent Type="修改变量" Data="TutorialVisibility1|Collapsed|-" />
-                    <local:CustomEvent Type="修改变量" Data="TutorialVisibility2|Visible|-" />
-                    <local:CustomEvent Type="修改变量" Data="TutorialCardSwap|False|-" />
+                    <local:CustomEvent Type="修改变量" Data="TutorialVisibility1V2|Collapsed|-" />
+                    <local:CustomEvent Type="修改变量" Data="TutorialVisibility2V2|Visible|-" />
+                    <local:CustomEvent Type="修改变量" Data="TutorialCardSwapV2|False|-" />
                     <local:CustomEvent Type="刷新页面" Data="-" />
                 </local:CustomEventCollection>
             </local:CustomEventService.Events>
         </local:MyButton>
         <local:MyButton Height="35" HorizontalAlignment="Left" Padding="20,0,20,0" Margin="0,0,0,10"
-            Text="再次显示 Logo 并折叠卡片" Visibility="{variable:TutorialVisibility2:Collapsed}">
+            Text="再次显示 Logo 并折叠卡片" Visibility="{variable:TutorialVisibility2V2:Collapsed}">
             <local:CustomEventService.Events>
                 <local:CustomEventCollection>
-                    <local:CustomEvent Type="修改变量" Data="TutorialVisibility1|Visible|-" />
-                    <local:CustomEvent Type="修改变量" Data="TutorialVisibility2|Collapsed|-" />
-                    <local:CustomEvent Type="修改变量" Data="TutorialCardSwap|True|-" />
+                    <local:CustomEvent Type="修改变量" Data="TutorialVisibility1V2|Visible|-" />
+                    <local:CustomEvent Type="修改变量" Data="TutorialVisibility2V2|Collapsed|-" />
+                    <local:CustomEvent Type="修改变量" Data="TutorialCardSwapV2|True|-" />
                     <local:CustomEvent Type="刷新页面" Data="-" />
                 </local:CustomEventCollection>
             </local:CustomEventService.Events>
         </local:MyButton>
-        <local:MyImage Height="50" HorizontalAlignment="Left" Margin="0,0,0,10" Visibility="{variable:TutorialVisibility1:Visible}"
+        <local:MyImage Height="50" HorizontalAlignment="Left" Margin="0,0,0,10" Visibility="{variable:TutorialVisibility1V2:Visible}"
             Source="https://www.baidu.com/img/flexible/logo/pc/result.png" />
     </StackPanel>
 </local:MyCard>
